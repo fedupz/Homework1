@@ -543,6 +543,73 @@ a {
         height: 35px;
     }
 
+        .mini-games {
+    padding: 48px 0 64px;
+}
+
+    .mini-games__heading {
+    font-size: 40px;
+    line-height: 100%;
+    }
+
+    .mini-games__cards {
+    margin-top: 36px;
+    gap: 24px;
+    }
+
+    .mini-game-card,
+    .mini-game-card:nth-child(even) {
+    width: 100%;
+    height: auto;
+    flex-direction: column-reverse;
+    border-radius: 24px;
+    }
+
+    .mini-game-card__image {
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+    }
+
+    .mini-game-card__content {
+    width: 100%;
+    padding: 28px 24px 32px;
+    }
+
+    .mini-game-card__title {
+    font-size: 28px;
+    line-height: 110%;
+    }
+
+    .mini-game-card__description {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 22px;
+    }
+
+    .mini-game-card__description br {
+    display: none;
+    }
+
+    .mini-game-card__button {
+    width: 100%;
+    height: 55px;
+    margin-top: 24px;
+    font-size: 16px;
+    }
+
+    .mini-games__decorations {
+    display: none;
+    }
+
+    .footer {
+    height: 100px;
+    }
+
+    .footer__text {
+    font-size: 16px;
+    }
+
     .ticker,
     .ticker__content {
         height: 50px;
@@ -565,9 +632,7 @@ a {
         line-height: 20px;
     }
 
-    .games,
-    .mini-games,
-    .footer {
+    .games {
     display: none;
     }
 }
