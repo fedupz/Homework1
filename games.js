@@ -81,3 +81,11 @@ function flipText() {
 
     alert(reversedText);
 }
+
+/* Игра «Генератор случайных цветов» */
+
+function changeBackgroundColor() {
+    const randomColor = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
+
+    document.querySelector('#random-colors').style.backgroundColor = randomColor;
+}
