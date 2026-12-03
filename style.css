@@ -19,7 +19,7 @@ a {
 }
 
 .container {
-    width: 1200px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
@@ -77,26 +77,13 @@ a {
     color: #202027;
 }
 
-.hero__decorations {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 50%;
-    width: 1440px;
-    height: 800px;
-    transform: translateX(-50%);
-    pointer-events: none;
-}
-
 .hero__decor {
     position: absolute;
 }
 
 .hero__decor--right {
     top: 0;
-    left: 854px;
-    width: 587px;
-    height: 798px;
+    right: 0;
 }
 
 .hero__decor--star-1 {
@@ -139,11 +126,6 @@ a {
 }
 
 .ticker__content {
-    position: absolute;
-    top: 0;
-    left: -30px;
-    width: max-content;
-    height: 90px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -157,6 +139,7 @@ a {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: #202027;
+    flex: 0 0 auto;
 }
 
 .ticker__content span:nth-child(even) {
@@ -171,10 +154,25 @@ a {
     letter-spacing: 0;
 }
 
+.ticker__track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: ticker-move 35s linear infinite;
+}
+
+@keyframes ticker-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
 
 .games {
     position: relative;
-    overflow: hidden;
     background-color: #202027;
     color: #FFFFFF;
     padding: 94px 0 96px;
@@ -185,40 +183,25 @@ a {
     z-index: 1;
 }
 
-.games__decorations {
-    position: absolute;
-    z-index: 0;
-    top: 0;
-    left: 50%;
-    width: 1440px;
-    height: 100%;
-    transform: translateX(-50%);
-    pointer-events: none;
-}
-
 .games__decor {
     position: absolute;
 }
 
 .games__decor--star-main {
     top: 77px;
-    left: 933px;
-    width: 585px;
-    height: 585px;
+    right: 0;
+    width: min(458px, 32vw);
+    height: auto;
 }
 
 .games__decor--star-small {
     top: 610px;
-    left: 50px;
-    width: 35px;
-    height: 35px;
+    left: 40px;
 }
 
 .games__decor--star-large {
     top: 655px;
-    left: 62px;
-    width: 57px;
-    height: 57px;
+    left: 60px;
 }
 
 .games__title {
@@ -244,7 +227,6 @@ a {
 
 .games__column {
     display: flex;
-    width: 378px;
     flex-direction: column;
     gap: 32px;
 }
@@ -252,7 +234,6 @@ a {
 .game-card {
     display: block;
     width: 378px;
-    overflow: hidden;
     border-radius: 30px;
     background-color: #FFFFFF;
     color: #202027;
@@ -299,7 +280,6 @@ a {
 
 .mini-games {
     position: relative;
-    overflow: hidden;
     padding: 48px 0 144px;
     background-color: #202027;
     color: #FFFFFF;
@@ -325,9 +305,6 @@ a {
 
 .mini-game-card {
     display: flex;
-    width: 1200px;
-    height: 500px;
-    overflow: hidden;
     border-radius: 30px;
     background-color: #FFFFFF;
     color: #202027;
@@ -338,7 +315,7 @@ a {
 }
 
 .mini-game-card__content {
-    width: 600px;
+    width: 50%;
     padding: 48px;
 }
 
@@ -379,19 +356,8 @@ a {
 
 .mini-game-card__image {
     display: block;
-    width: 600px;
-    height: 500px;
+    width: 50%;
     object-fit: cover;
-}
-
-.mini-games__decorations {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 1440px;
-    height: 100%;
-    transform: translateX(-50%);
-    pointer-events: none;
 }
 
 .mini-games__decor {
@@ -400,7 +366,7 @@ a {
 
 .mini-games__decor--top-small {
     top: 93px;
-    left: 1277px;
+    right: 128px;
     width: 35px;
     height: 35px;
     transform: rotate(-7.08deg);
@@ -408,21 +374,21 @@ a {
 
 .mini-games__decor--top-large {
     top: 126px;
-    left: 1320px;
+    right: 51px;
     width: 69px;
     height: 69px;
     transform: rotate(-5.45deg);
 }
 
 .mini-games__decor--bottom-small {
-    left: 1249px;
+    right: 150px;
     bottom: 45px;
     width: 41px;
     height: 41px;
 }
 
 .mini-games__decor--bottom-large {
-    left: 1319px;
+    right: 52px;
     bottom: 65px;
     width: 69px;
     height: 69px;
@@ -446,6 +412,64 @@ a {
 
 .hero__decor--right-mobile {
     display: none;
+}
+
+
+@media (min-width: 768px) and (max-width: 1400px) {
+    .games__content {
+        width: calc(100% - 48px);
+    }
+
+    .games__text {
+        max-width: 100%;
+    }
+
+    .games__columns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+    }
+
+    .games__column {
+        display: contents;
+    }
+
+    .game-card {
+        flex: 1 1 350px;
+        width: auto;
+        min-width: 0;
+    }
+
+    .game-card__image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 378 / 314;
+        border-radius: 30px 30px 0 0;
+    }
+
+    .games__column:nth-child(1) .game-card:nth-child(1) {
+        order: 1;
+    }
+
+    .games__column:nth-child(2) .game-card:nth-child(1) {
+        order: 2;
+    }
+
+    .games__column:nth-child(3) .game-card:nth-child(1) {
+        order: 3;
+    }
+
+    .games__column:nth-child(1) .game-card:nth-child(2) {
+        order: 4;
+    }
+
+    .games__column:nth-child(2) .game-card:nth-child(2) {
+        order: 5;
+    }
+
+    .games__column:nth-child(3) .game-card:nth-child(2) {
+        order: 6;
+    }
 }
 
 @media (max-width: 767px) {
@@ -569,6 +593,7 @@ a {
     width: 100%;
     height: 285px;
     object-fit: cover;
+    border-radius: 24px 24px 0 0;
     }
 
     .mini-game-card__content {
